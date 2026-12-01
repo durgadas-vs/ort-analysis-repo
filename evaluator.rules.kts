@@ -29,16 +29,16 @@ fun PackageRule.LicenseRule.isInLicenseCategory(category: String) =
     }
 
 val ruleSet = ruleSet(ortResult, licenseInfoResolver, resolutionProvider) {
-    packageRule("ORBIT8_LICENSE_2") {
+    // LICENSE_PUBLIC_DOMAIN_2 (rule 2)
+    packageRule("LICENSE_PUBLIC_DOMAIN_2") {
         require {
             -isProject()
-            -isExcluded()
         }
 
-        licenseRule("ORBIT8_LICENSE_2", LicenseView.CONCLUDED_OR_DECLARED_AND_DETECTED) {
+        licenseRule("LICENSE_PUBLIC_DOMAIN_2", LicenseView.CONCLUDED_OR_DECLARED_AND_DETECTED) {
             require {
-                +isInLicenseCategory("public-domain")
                 -isExcluded()
+                +isInLicenseCategory("public-domain")
             }
 
             warning(
