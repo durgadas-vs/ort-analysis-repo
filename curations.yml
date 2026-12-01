@@ -1,3 +1,11 @@
+- id: NPM::accepts:2.0.0
+  curations:
+    comment: Saved from the Orbit8 component editor
+    binary_artifact:
+      url: https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz
+      hash:
+        value: ''
+        algorithm: ''
 - id: NuGet::Splat:2.0.0
   curations:
     comment: Saved from the Orbit8 component editor
