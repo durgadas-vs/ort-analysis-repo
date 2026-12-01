@@ -47,6 +47,39 @@ val ruleSet = ruleSet(ortResult, licenseInfoResolver, resolutionProvider) {
             )
         }
     }
+
+    // NEW_TEST_RULE (rule 3)
+    projectSourceRule("NEW_TEST_RULE") {
+        require {
+            -projectSourceHasVcsType(VcsType.GIT)
+            +hasLabel("OSS")
+        }
+
+        hint(
+            "The repository violates the rule NEW_TEST_RULE.",
+            ""
+        )
+    }
+
+    // LICENSE_VIOLATION (rule 4)
+    packageRule("LICENSE_VIOLATION") {
+        require {
+            -isProject()
+            -AnyOf(hasVulnerability(8f, "CVSS3"), hasVulnerability(8f, "CVSS_V3"), hasVulnerability(8f, "CVSS:3.1"), hasVulnerability(8f, "CVSS:3.0"))
+        }
+
+        licenseRule("LICENSE_VIOLATION", LicenseView.CONCLUDED_OR_DECLARED_AND_DETECTED) {
+            require {
+                -isExcluded()
+                +isInLicenseCategory("unknown")
+            }
+
+            error(
+                "The package ${pkg.metadata.id.toCoordinates()} violates the rule LICENSE_VIOLATION (license ${license}).",
+                ""
+            )
+        }
+    }
 }
 
 // Populate the list of policy rule violations to return.
