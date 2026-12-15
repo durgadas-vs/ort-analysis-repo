@@ -1,3 +1,7 @@
+- id: Maven:com.ibm.icu:icu4j:78.3
+  curations:
+    comment: Saved from the Orbit8 component editor
+    concluded_license: Unicode-3.0
 - id: NPM::accepts:2.0.0
   curations:
     comment: Saved from the Orbit8 component editor
@@ -10,3 +14,7 @@
   curations:
     comment: Saved from the Orbit8 component editor
     concluded_license: EPL-2.0
+- id: NuGet:Newtonsoft:Json:9.0.1
+  curations:
+    comment: Saved from the Orbit8 component editor
+    homepage_url: http://www.newtonsoft.com/json
